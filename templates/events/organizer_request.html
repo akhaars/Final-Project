@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Organizer Request{% endblock %}
+
+{% block content %}
+
+<h1>Become an Organizer</h1>
+
+<div class="card">
+
+    <p>
+        Submit a request to become an organizer.
+        After approval by an administrator you will be able
+        to create events.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>
+            Why do you want to become an organizer?
+        </label>
+
+        <textarea
+            name="motivation"
+            rows="6"
+            style="
+                width:100%;
+                padding:12px;
+                margin-top:10px;
+                border-radius:8px;
+                border:1px solid #d1d5db;
+            "
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Submit Request
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

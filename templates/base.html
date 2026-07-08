@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        {% block title %}
+        University Events
+        {% endblock %}
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Segoe UI,sans-serif;
+            background:#f4f6fb;
+            color:#222;
+        }
+
+        .navbar{
+            background:#0f172a;
+            color:white;
+            padding:18px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .nav-left,
+        .nav-right{
+            display:flex;
+            align-items:center;
+            gap:18px;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .navbar a:hover{
+            color:#60a5fa;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:30px auto;
+            padding:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:12px;
+            padding:20px;
+            box-shadow:0 2px 12px rgba(0,0,0,.08);
+            margin-bottom:20px;
+        }
+
+        .btn{
+            background:#2563eb;
+            color:white;
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+        }
+
+        .btn-danger{
+            background:#dc2626;
+        }
+
+        .btn-danger:hover{
+            background:#b91c1c;
+        }
+
+        .page-title{
+            margin-bottom:25px;
+        }
+
+        .footer{
+            margin-top:50px;
+            text-align:center;
+            padding:20px;
+            color:#777;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:10px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+            margin-top:5px;
+        }
+
+        form p{
+            margin-bottom:15px;
+        }
+
+    </style>
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="nav-left">
+
+        <a href="{% url 'event_list' %}">
+            Events
+        </a>
+
+        <a href="{% url 'calendar' %}">
+            Calendar
+        </a>
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'organizer_request' %}">
+            Become Organizer
+        </a>
+
+        <a href="{% url 'event_create' %}">
+            Create Event
+        </a>
+
+        <a href="{% url 'organizer_dashboard' %}">
+            My Events
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="nav-right">
+
+        {% if user.is_authenticated %}
+
+        <span>
+            {{ user.username }}
+        </span>
+
+        <form
+            method="post"
+            action="{% url 'logout' %}"
+            style="display:inline;"
+        >
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn btn-danger"
+            >
+                Logout
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+        <a href="{% url 'register' %}">
+            Register
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<div class="footer">
+
+    University Events Management System
+
+</div>
+
+</body>
+</html>
